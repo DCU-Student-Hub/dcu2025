@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCU 留学生社区</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+    const firebaseConfig = { apiKey: "AIzaSyAV_hapWbDsDvw9zmp5CD8JhtX0p7qA-UY", authDomain: "dcu-community-28284.firebaseapp.com", projectId: "dcu-community-28284", storageBucket: "dcu-community-28284.firebasestorage.app", messagingSenderId: "78348861836", appId: "1:78348861836:web:049b0e737c493fe68616a9" };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    window.db = db; window.storage = storage;
+    window.firebaseMethods = { collection, addDoc, onSnapshot, query, orderBy, ref, uploadBytes, getDownloadURL };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 text-gray-200 min-h-screen">
+  <div id="root" class="max-w-5xl mx-auto p-6 pt-24">
+    <h1 class="text-5xl font-bold text-center text-white mb-12">DCU 留学生社区</h1>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-12 text-center hover:scale-105 transition cursor-pointer border border-white/20">
+        <h2 class="text-4xl font-bold text-purple-400 mb-4">官方通知</h2>
+        <p class="text-gray-400">学校最新公告</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-12 text-center hover:scale-105 transition cursor-pointer border border-white/20">
+        <h2 class="text-4xl font-bold text-pink-400 mb-4">二手市场</h2>
+        <p class="text-gray-400">买卖闲置超方便</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-12 text-center hover:scale-105 transition cursor-pointer border border-white/20">
+        <h2 class="text-4xl font-bold text-yellow-400 mb-4">失物招领</h2>
+        <p class="text-gray-400">捡到东西快来认领</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-12 text-center hover:scale-105 transition cursor-pointer border border-white/20">
+        <h2 class="text-4xl font-bold text-green-400 mb-4">自由讨论</h2>
+        <p class="text-gray-400">大家随便聊</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/babel">
+    const App = () => <div className="text-center pt-32 text-6xl">🚀 完整功能开发中...</div>;
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
